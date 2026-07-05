@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #050816;
+  --color-brand-card: #101827;
+  --color-brand-primary: #00E5FF;
+  --color-brand-secondary: #3B82F6;
+  --color-brand-healthy: #22C55E;
+  --color-brand-warning: #F59E0B;
+  --color-brand-critical: #EF4444;
+
+  --animate-scan: scan 3s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-beacon-spin: beacon-spin 2s linear infinite;
+  --animate-breathing: breathing 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+@keyframes beacon-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes breathing {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.2)); }
+  50% { transform: scale(1.02); filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.6)); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility glass-panel {
+  background: rgba(16, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility glass-panel-hover {
+  background: rgba(16, 24, 39, 0.85);
+  border-color: rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.25), inset 0 0 10px rgba(0, 229, 255, 0.05);
+}
+
+@utility glow-text-primary {
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+
+@utility glow-text-healthy {
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+@utility glow-text-warning {
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+@utility glow-text-critical {
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+/* Base style resets */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #050816;
+  color: #e2e8f0;
+  overflow-x: hidden;
+  height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}
+
+/* Custom glowing effects for UI widgets */
+.glow-border-healthy {
+  border-color: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.15);
+}
+.glow-border-warning {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+}
+.glow-border-critical {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+  animation: border-flash-critical 1.5s infinite alternate;
+}
+
+@keyframes border-flash-critical {
+  0% { border-color: rgba(239, 68, 68, 0.2); box-shadow: 0 0 5px rgba(239, 68, 68, 0.1); }
+  100% { border-color: rgba(239, 68, 68, 0.7); box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+}
+
+/* Radar scanning grid overlay */
+.industrial-grid {
+  background-image: 
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.industrial-grid-subtle {
+  background-image: 
+    linear-gradient(rgba(0, 229, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.015) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
